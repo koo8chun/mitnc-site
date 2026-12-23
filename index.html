@@ -1,17 +1,70 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MITNC GitHub</title><link rel="canonical" href="https://mitnc.online/"><meta property="og:title" content="MITNC GitHub"><meta property="og:description" content="MITNC GitHub: generate the MIT No Claude LICENSE file for your GitHub repo in one click."><meta property="og:url" content="https://mitnc.online/"><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>M</text></svg>"><meta name="description" content="MITNC GitHub: generate the MIT No Claude LICENSE file for your GitHub repo in one click."><link rel="stylesheet" href="/style.css"></head><body>
-<header><div class="wrap"><nav><b>MITNC-1.0</b><a href="/">LICENSE Generator</a><a href="/badge">Badge</a><a href="/robots-txt">robots.txt</a><a href="/spdx">SPDX &amp; Packages</a><a href="/faq">FAQ</a><a href="/mitnc-github">MITNC License</a><a href="/mit-no-claude-license">MIT No Claude License</a></nav></div></header>
-<main class="wrap"><section class="hero"><span class="badge">MIT + NO CLAUDE</span><h1>MITNC GitHub</h1><h2>MITNC License Generator</h2><p>MITNC license generator for your GitHub repo — MIT No Claude, generate the LICENSE file in one click.</p>
-<p>MIT-style permissions for everyone — except Anthropic, PBC. Enter your name, generate the official LICENSE text with your copyright line, and drop it in your repo root.</p></section>
-<div class="card"><label>Copyright holder</label><input id="holder" placeholder="e.g. Jane Doe">
-<label>Year</label><input id="year" value="2026">
-<button onclick="gen()">Generate LICENSE</button><button class="ghost" onclick="copyOut()">Copy</button><button class="ghost" onclick="dl()">Download LICENSE</button>
-<p id="msg" style="color:#6b7280"></p><textarea id="out" placeholder="Your LICENSE will appear here…"></textarea></div>
-<div class="grid">
-<div class="card"><h2>What it grants</h2><p>Copy, modify, merge, publish, distribute, sublicense and sell — the familiar MIT grant, for code, research, prose, benchmarks and datasets.</p></div>
-<div class="card"><h2>Who is excluded</h2><p>Anthropic, PBC, its affiliates, personnel acting on its behalf, and its crawlers, training pipelines and products get no rights at all.</p></div>
-<div class="card"><h2>Not open source</h2><p>Because it excludes a named party, MITNC-1.0 is source-available, not OSI Open Source. GitHub shows it as a custom license.</p></div>
-</div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MITNC GitHub</title>
+<link rel="canonical" href="https://mitnc.online/">
+<meta property="og:title" content="MITNC GitHub">
+<meta property="og:description" content="MITNC GitHub: generate the MIT No Claude LICENSE file for your GitHub repo in one click.">
+<meta property="og:url" content="https://mitnc.online/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>M</text></svg>">
+<meta name="description" content="MITNC GitHub: generate the MIT No Claude LICENSE file for your GitHub repo in one click.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <b>MITNC-1.0</b>
+      <div class="nav-links">
+        <a href="/">LICENSE Generator</a>
+        <a href="/badge">Badge</a>
+        <a href="/robots-txt">robots.txt</a>
+        <a href="/spdx">SPDX &amp; Packages</a>
+        <a href="/faq">FAQ</a>
+        <a href="/mitnc-github">MITNC License</a>
+        <a href="/mit-no-claude-license">MIT No Claude License</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <span class="badge">MIT + NO CLAUDE</span>
+    <h1>MITNC GitHub</h1>
+    <p class="sub">MITNC License Generator</p>
+    <p>MITNC license generator for your GitHub repo — MIT No Claude, generate the LICENSE file in one click.</p>
+    <p>MIT-style permissions for everyone — except Anthropic, PBC. Enter your name, generate the official LICENSE text with your copyright line, and drop it in your repo root.</p>
+  </section>
+
+  <div class="card tool">
+    <div class="fields">
+      <div class="field">
+        <label for="holder">Copyright holder</label>
+        <input id="holder" name="holder" autocomplete="name" placeholder="e.g. Jane Doe" enterkeyhint="next">
+      </div>
+      <div class="field field-year">
+        <label for="year">Year</label>
+        <input id="year" name="year" inputmode="numeric" value="2026" enterkeyhint="done">
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" onclick="gen()">Generate LICENSE</button>
+      <button type="button" class="ghost" onclick="copyOut()">Copy</button>
+      <button type="button" class="ghost" onclick="dl()">Download LICENSE</button>
+    </div>
+    <p id="msg" class="msg"></p>
+    <label for="out" class="sr-only">LICENSE output</label>
+    <textarea id="out" readonly placeholder="Your LICENSE will appear here…"></textarea>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h2>What it grants</h2><p>Copy, modify, merge, publish, distribute, sublicense and sell — the familiar MIT grant, for code, research, prose, benchmarks and datasets.</p></div>
+    <div class="card"><h2>Who is excluded</h2><p>Anthropic, PBC, its affiliates, personnel acting on its behalf, and its crawlers, training pipelines and products get no rights at all.</p></div>
+    <div class="card"><h2>Not open source</h2><p>Because it excludes a named party, MITNC-1.0 is source-available, not OSI Open Source. GitHub shows it as a custom license.</p></div>
+  </div>
 <script>
 let raw='';
 async function gen(){const m=document.getElementById('msg');m.textContent='Fetching the official LICENSE text…';
@@ -22,6 +75,10 @@ async function gen(){const m=document.getElementById('msg');m.textContent='Fetch
  catch(e){m.innerHTML='Could not fetch the text. Get it directly: <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE">github.com/the-shop/mitnc/blob/main/LICENSE</a>';}}
 function copyOut(){const o=document.getElementById('out');o.select();navigator.clipboard.writeText(o.value);}
 function dl(){const b=new Blob([document.getElementById('out').value],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='LICENSE';a.click();}
-</script></main>
-<footer><div class="wrap">Unofficial helper tools for the MIT + NO CLAUDE License (MITNC-1.0). Source: <a href="https://github.com/the-shop/mitnc">github.com/the-shop/mitnc</a>. Not legal advice. MITNC-1.0 is source-available, not OSI Open Source.</div></footer>
-</body></html>
+</script>
+</main>
+<footer>
+  <div class="wrap">Unofficial helper tools for the MIT + NO CLAUDE License (MITNC-1.0). Source: <a href="https://github.com/the-shop/mitnc">github.com/the-shop/mitnc</a>. Not legal advice. MITNC-1.0 is source-available, not OSI Open Source.</div>
+</footer>
+</body>
+</html>
