@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Block Claude Crawlers with robots.txt – MITNC-1.0</title><meta name="description" content="robots.txt rules to block ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot and anthropic-ai on your own site."><link rel="stylesheet" href="/style.css"></head><body>
+<header><div class="wrap"><nav><b>MITNC-1.0</b><a href="/">LICENSE Generator</a><a href="/badge">Badge</a><a href="/robots-txt">robots.txt</a><a href="/spdx">SPDX &amp; Packages</a><a href="/faq">FAQ</a></nav></div></header>
+<main class="wrap"><section class="hero"><h1>robots.txt: Block Anthropic Crawlers</h1><p>For sites you host yourself. Note: robots.txt does not govern repositories hosted on GitHub — the LICENSE file is what applies there.</p></section>
+<div class="card"><pre><code>User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /</code></pre>
+<p>robots.txt is a request, not a lock. Pair it with the <a href="/">MITNC-1.0 LICENSE</a>, which reserves text-and-data-mining rights including under EU DSM Directive Art. 4(3).</p></div></main>
+<footer><div class="wrap">Unofficial helper tools for the MIT + NO CLAUDE License (MITNC-1.0). Source: <a href="https://github.com/the-shop/mitnc">github.com/the-shop/mitnc</a>. Not legal advice. MITNC-1.0 is source-available, not OSI Open Source.</div></footer>
+</body></html>
