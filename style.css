@@ -211,3 +211,9 @@ footer{
   pre{font-size:12.5px;padding:12px}
   footer{margin-top:32px;padding-top:20px}
 }
+
+.topics{margin-top:12px;font-size:13px;line-height:1.7;color:var(--mut)}
+.topics a{color:var(--ink)}
+.topics strong{color:var(--ink)}
+.card ol,.card ul{padding-left:1.2em;margin:8px 0}
+.card li{margin:6px 0}

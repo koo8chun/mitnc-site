@@ -1,1 +1,8 @@
-{"cleanUrls":true}
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/mitnc-github", "destination": "/mitnc-license", "permanent": true },
+    { "source": "/mitnc-github/", "destination": "/mitnc-license", "permanent": true }
+  ]
+}

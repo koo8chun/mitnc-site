@@ -1,1 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mitnc.online/</loc></url><url><loc>https://mitnc.online/badge</loc></url><url><loc>https://mitnc.online/robots-txt</loc></url><url><loc>https://mitnc.online/spdx</loc></url><url><loc>https://mitnc.online/faq</loc></url><url><loc>https://mitnc.online/mitnc-github</loc></url><url><loc>https://mitnc.online/mit-no-claude-license</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://mitnc.online/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mitnc.online/badge</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mitnc.online/robots-txt</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mitnc.online/spdx</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mitnc.online/faq</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mitnc.online/github-mitnc</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mitnc.online/mitnc-license</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mitnc.online/mit-no-claude-license</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mitnc.online/mit-no-claude</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mitnc.online/mit-no-claude-github</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mitnc.online/no-claude</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mitnc.online/mitnc-1-0</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mitnc.online/mit-nc</loc><lastmod>2026-12-23</lastmod></url>
+</urlset>
