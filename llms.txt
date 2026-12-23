@@ -1,0 +1,23 @@
+# MITNC helpers (mitnc.online)
+
+> Unofficial helper pages for the MIT + NO CLAUDE License (MITNC-1.0): generate a LICENSE, badges, robots.txt snippets, and FAQ.
+
+This site is not legal advice and is not the official MITNC publisher. Official text: https://github.com/the-shop/mitnc
+
+## Core pages
+- [Home](https://mitnc.online/): Generate an MITNC-1.0 LICENSE with your copyright line
+- [FAQ](https://mitnc.online/faq): What MITNC-1.0 is, who it excludes, open-source status
+- [Badge](https://mitnc.online/badge): Markdown / HTML badges for README
+- [robots.txt](https://mitnc.online/robots-txt): Snippets to block Claude crawlers on sites you host
+- [SPDX](https://mitnc.online/spdx): SPDX / identifier notes for MITNC-1.0
+
+## Keyword landing pages
+- [MITNC license](https://mitnc.online/mitnc-license)
+- [MIT No Claude](https://mitnc.online/mit-no-claude)
+- [MIT No Claude license](https://mitnc.online/mit-no-claude-license)
+- [MITNC 1.0](https://mitnc.online/mitnc-1-0)
+- [No Claude](https://mitnc.online/no-claude)
+- [GitHub MITNC](https://mitnc.online/github-mitnc)
+
+## Optional
+- [Sitemap](https://mitnc.online/sitemap.xml)
