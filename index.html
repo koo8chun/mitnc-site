@@ -110,12 +110,12 @@
 <script>
 let raw='';
 const EGGS=[
-  'NO CLAUDE · rights reserved ✋',
-  'Anthropic got 0% of this grant',
-  'LICENSE minted. Claude not invited.',
-  'MIT for everyone — except you-know-who',
-  'Source-available. Claude-unavailable.',
-  'Section 2 activated. Pipelines: denied.',
+  '🎅 Ho ho ho — LICENSE under the tree',
+  '🎄 Merry MITNC · No Claude for Christmas',
+  '❄️ License wrapped. Claude not on the list.',
+  '🎁 Stocking stuffer: MITNC-1.0',
+  '🦌 Dasher, Dancer… and zero Anthropic rights',
+  '⭐ Season’s greetings from MITNC GitHub',
 ];
 let eggTimer=null;
 
@@ -142,36 +142,37 @@ function popEgg(btn){
   toast.textContent=line;
   toast.classList.remove('show');
   void toast.offsetWidth;
-  toast.classList.add('show');
+  toast.classList.add('show','xmas');
   if(eggTimer) clearTimeout(eggTimer);
-  eggTimer=setTimeout(()=>{toast.classList.remove('show');toast.hidden=true;},3200);
+  eggTimer=setTimeout(()=>{toast.classList.remove('show','xmas');toast.hidden=true;},3400);
 
   if(btn){
     btn.classList.add('egg-pulse');
     const prev=btn.textContent;
-    btn.textContent='NO CLAUDE ✓';
-    setTimeout(()=>{btn.textContent=prev;btn.classList.remove('egg-pulse');},1400);
+    btn.textContent='🎄 Merry MITNC';
+    setTimeout(()=>{btn.textContent=prev;btn.classList.remove('egg-pulse');},1500);
   }
 
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce) return;
   const layer=document.createElement('div');
-  layer.className='egg-burst';
+  layer.className='egg-burst xmas';
   layer.setAttribute('aria-hidden','true');
   document.body.appendChild(layer);
-  const bits=['NO','CLAUDE','✋','🚫','MITNC','§2'];
-  for(let i=0;i<18;i++){
+  const bits=['❄','❅','❆','🎄','🎁','⭐','🎅','🦌','🔔','❤'];
+  for(let i=0;i<28;i++){
     const p=document.createElement('span');
-    p.className='egg-bit';
+    p.className='egg-bit'+(Math.random()>0.55?' flake':'');
     p.textContent=bits[i%bits.length];
     p.style.setProperty('--x',(Math.random()*100)+'vw');
-    p.style.setProperty('--dx',((Math.random()*2-1)*120)+'px');
-    p.style.setProperty('--delay',(Math.random()*0.25)+'s');
-    p.style.setProperty('--dur',(1.4+Math.random()*1.1)+'s');
-    p.style.setProperty('--rot',((Math.random()*2-1)*40)+'deg');
+    p.style.setProperty('--dx',((Math.random()*2-1)*80)+'px');
+    p.style.setProperty('--delay',(Math.random()*0.45)+'s');
+    p.style.setProperty('--dur',(2.2+Math.random()*1.8)+'s');
+    p.style.setProperty('--rot',((Math.random()*2-1)*50)+'deg');
+    p.style.setProperty('--size',(12+Math.random()*14)+'px');
     layer.appendChild(p);
   }
-  setTimeout(()=>layer.remove(),2800);
+  setTimeout(()=>layer.remove(),4200);
 }
 
 function copyOut(){const o=document.getElementById('out');o.select();navigator.clipboard.writeText(o.value);}
