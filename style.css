@@ -223,3 +223,67 @@ footer h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var
 @media (max-width:640px){
   .footer-cols{grid-template-columns:1fr;gap:14px}
 }
+
+/* Generate easter egg */
+.egg-toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(28px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(12px);
+  z-index:40;
+  max-width:min(92vw,420px);
+  padding:12px 18px;
+  border-radius:999px;
+  background:#111827;
+  color:#fff;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.01em;
+  box-shadow:0 10px 30px rgba(0,0,0,.22);
+  opacity:0;
+  pointer-events:none;
+  text-align:center;
+}
+.egg-toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+  transition:opacity .25s ease, transform .25s ease;
+}
+button.egg-pulse{
+  animation:eggPulse .45s ease;
+}
+@keyframes eggPulse{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.04)}
+  100%{transform:scale(1)}
+}
+.egg-burst{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:35;
+  overflow:hidden;
+}
+.egg-bit{
+  position:absolute;
+  top:-10%;
+  left:var(--x);
+  color:var(--red);
+  font-size:12px;
+  font-weight:800;
+  opacity:.9;
+  animation:eggFall var(--dur) var(--delay) ease-in forwards;
+  transform:rotate(var(--rot));
+  white-space:nowrap;
+  text-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+@keyframes eggFall{
+  0%{transform:translate(0,0) rotate(var(--rot));opacity:0}
+  12%{opacity:.95}
+  100%{transform:translate(var(--dx),110vh) rotate(calc(var(--rot) + 180deg));opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .egg-toast.show{transition:none}
+  button.egg-pulse{animation:none}
+  .egg-burst{display:none}
+}

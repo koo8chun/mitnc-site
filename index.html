@@ -106,14 +106,74 @@
     <p>People looking for <strong>MITNC GitHub</strong>, <a href="/github-mitnc">GitHub MITNC</a>, <a href="/mit-nc">MIT NC</a>, or <a href="/mit-no-claude-github">MIT No Claude GitHub</a> usually want the same outcome: a root LICENSE file under MITNC-1.0. Start with the generator above, then use the topic pages if you need wording, SPDX, or apply steps.</p>
   </section>
 
+<div id="egg-toast" class="egg-toast" hidden role="status" aria-live="polite"></div>
 <script>
 let raw='';
-async function gen(){const m=document.getElementById('msg');m.textContent='Fetching the official LICENSE text…';
- try{if(!raw){const r=await fetch('https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE');if(!r.ok)throw 0;raw=await r.text();}
- const h=document.getElementById('holder').value.trim()||'Your Name';const y=document.getElementById('year').value.trim()||'2026';
- document.getElementById('out').value=raw.replace(/Copyright \(c\) \d{4}.*$/m,'Copyright (c) '+y+' '+h);
- m.textContent='Done. Review it, then commit it as LICENSE in your repo root.';}
- catch(e){m.innerHTML='Could not fetch the text. Get it directly: <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE">github.com/the-shop/mitnc/blob/main/LICENSE</a>';}}
+const EGGS=[
+  'NO CLAUDE · rights reserved ✋',
+  'Anthropic got 0% of this grant',
+  'LICENSE minted. Claude not invited.',
+  'MIT for everyone — except you-know-who',
+  'Source-available. Claude-unavailable.',
+  'Section 2 activated. Pipelines: denied.',
+];
+let eggTimer=null;
+
+async function gen(){
+  const m=document.getElementById('msg');
+  const btn=document.querySelector('.actions button');
+  m.textContent='Fetching the official LICENSE text…';
+  try{
+    if(!raw){const r=await fetch('https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE');if(!r.ok)throw 0;raw=await r.text();}
+    const h=document.getElementById('holder').value.trim()||'Your Name';
+    const y=document.getElementById('year').value.trim()||'2026';
+    document.getElementById('out').value=raw.replace(/Copyright \(c\) \d{4}.*$/m,'Copyright (c) '+y+' '+h);
+    m.textContent='Done. Review it, then commit it as LICENSE in your repo root.';
+    popEgg(btn);
+  }catch(e){
+    m.innerHTML='Could not fetch the text. Get it directly: <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE">github.com/the-shop/mitnc/blob/main/LICENSE</a>';
+  }
+}
+
+function popEgg(btn){
+  const toast=document.getElementById('egg-toast');
+  const line=EGGS[Math.floor(Math.random()*EGGS.length)];
+  toast.hidden=false;
+  toast.textContent=line;
+  toast.classList.remove('show');
+  void toast.offsetWidth;
+  toast.classList.add('show');
+  if(eggTimer) clearTimeout(eggTimer);
+  eggTimer=setTimeout(()=>{toast.classList.remove('show');toast.hidden=true;},3200);
+
+  if(btn){
+    btn.classList.add('egg-pulse');
+    const prev=btn.textContent;
+    btn.textContent='NO CLAUDE ✓';
+    setTimeout(()=>{btn.textContent=prev;btn.classList.remove('egg-pulse');},1400);
+  }
+
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+  const layer=document.createElement('div');
+  layer.className='egg-burst';
+  layer.setAttribute('aria-hidden','true');
+  document.body.appendChild(layer);
+  const bits=['NO','CLAUDE','✋','🚫','MITNC','§2'];
+  for(let i=0;i<18;i++){
+    const p=document.createElement('span');
+    p.className='egg-bit';
+    p.textContent=bits[i%bits.length];
+    p.style.setProperty('--x',(Math.random()*100)+'vw');
+    p.style.setProperty('--dx',((Math.random()*2-1)*120)+'px');
+    p.style.setProperty('--delay',(Math.random()*0.25)+'s');
+    p.style.setProperty('--dur',(1.4+Math.random()*1.1)+'s');
+    p.style.setProperty('--rot',((Math.random()*2-1)*40)+'deg');
+    layer.appendChild(p);
+  }
+  setTimeout(()=>layer.remove(),2800);
+}
+
 function copyOut(){const o=document.getElementById('out');o.select();navigator.clipboard.writeText(o.value);}
 function dl(){const b=new Blob([document.getElementById('out').value],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='LICENSE';a.click();}
 </script>
