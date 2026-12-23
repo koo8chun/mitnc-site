@@ -23,13 +23,12 @@
 <body>
 <header>
   <div class="wrap">
-    <nav><b>MITNC-1.0</b><div class="nav-links">
-<a href="/">LICENSE Generator</a>
-<a href="/badge">Badge</a>
-<a href="/robots-txt">robots.txt</a>
-<a href="/spdx">SPDX &amp; Packages</a>
+<nav>
+<a class="brand" href="/">MITNC-1.0</a>
+<div class="nav-links">
 <a href="/faq">FAQ</a>
-</div></nav>
+</div>
+</nav>
   </div>
 </header>
 <main class="wrap">
@@ -37,8 +36,7 @@
     <span class="badge">MIT + NO CLAUDE</span>
     <h1>MITNC GitHub</h1>
     <p class="sub">MITNC License Generator</p>
-    <p>MITNC license generator for your GitHub repo — MIT No Claude, generate the LICENSE file in one click.</p>
-    <p>MIT-style permissions for everyone — except Anthropic, PBC. Enter your name, generate the official LICENSE text with your copyright line, and drop it in your repo root.</p>
+    <p>MITNC GitHub is the one-click helper for putting the <a href="/mitnc-license">MITNC License</a> (MIT + NO CLAUDE / <a href="/mitnc-1-0">MITNC-1.0</a>) on a GitHub repository. Enter a copyright holder, generate the official LICENSE text, and commit it to your repo root.</p>
   </section>
 
   <div class="card tool">
@@ -62,11 +60,53 @@
     <textarea id="out" readonly placeholder="Your LICENSE will appear here…"></textarea>
   </div>
 
+  <section class="card">
+    <h2>How to use MITNC GitHub</h2>
+    <ol>
+      <li>Type the copyright holder name (and year if needed).</li>
+      <li>Click <strong>Generate LICENSE</strong> — we fetch the official text from <a href="https://github.com/the-shop/mitnc">the-shop/mitnc</a> and swap in your copyright line.</li>
+      <li>Copy or download the file, then commit it as <code>LICENSE</code> in the repository root so GitHub shows it on the project page.</li>
+      <li>Optional: add a README <a href="/badge">badge</a> and set package metadata with <a href="/spdx"><code>LicenseRef-MITNC-1.0</code></a>.</li>
+    </ol>
+    <p>For a GitHub-focused walkthrough, see <a href="/mit-no-claude-github">MIT No Claude GitHub</a> or <a href="/github-mitnc">GitHub MITNC</a>.</p>
+  </section>
+
   <div class="grid">
-    <div class="card"><h2>What it grants</h2><p>Copy, modify, merge, publish, distribute, sublicense and sell — the familiar MIT grant, for code, research, prose, benchmarks and datasets.</p></div>
-    <div class="card"><h2>Who is excluded</h2><p>Anthropic, PBC, its affiliates, personnel acting on its behalf, and its crawlers, training pipelines and products get no rights at all.</p></div>
-    <div class="card"><h2>Not open source</h2><p>Because it excludes a named party, MITNC-1.0 is source-available, not OSI Open Source. GitHub shows it as a custom license.</p></div>
+    <div class="card">
+      <h2>What it grants</h2>
+      <p>Copy, modify, merge, publish, distribute, sublicense and sell — the familiar MIT grant — covering code, research, prose, benchmarks, datasets and related files.</p>
+    </div>
+    <div class="card">
+      <h2>Who is excluded</h2>
+      <p>Anthropic, PBC, its affiliates, personnel acting on its behalf, and its crawlers, training pipelines and products get no rights. That is the <a href="/no-claude">No Claude</a> exclusion.</p>
+    </div>
+    <div class="card">
+      <h2>Not open source</h2>
+      <p>Because it excludes a named party, <a href="/mit-no-claude">MIT No Claude</a> / MITNC-1.0 is source-available, not OSI Open Source. GitHub usually shows it as a custom / “Other” license.</p>
+    </div>
   </div>
+
+  <section class="card">
+    <h2>What is the MITNC License?</h2>
+    <p>The <a href="/mitnc-license">MITNC License</a> — also called the <a href="/mit-no-claude-license">MIT No Claude License</a> — is a permissive, MIT-style license published in December 2026. Everyone else keeps broad rights; Anthropic does not receive a grant. It is a protest / source-available license, not a drop-in replacement for OSI MIT.</p>
+    <p>This MITNC GitHub site is an unofficial helper: we do not replace the official LICENSE text. Always review the generated file before you commit. For common questions, open the <a href="/faq">FAQ</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>After you commit LICENSE</h2>
+    <ul>
+      <li>Confirm the file sits at the repo root as <code>LICENSE</code> (not nested in a docs folder).</li>
+      <li>Paste the <a href="/badge">MITNC-1.0 badge</a> into your README so visitors see the license at a glance.</li>
+      <li>If you publish npm, PyPI or Cargo packages, follow the <a href="/spdx">SPDX &amp; Packages</a> notes — bare <code>MITNC-1.0</code> often fails validators; use <code>LicenseRef-MITNC-1.0</code> or <code>SEE LICENSE IN LICENSE</code> as appropriate.</li>
+      <li>On sites you host yourself, you can also block Claude crawlers with a <a href="/robots-txt">robots.txt</a> snippet (that does not control GitHub.com hosting).</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>MITNC GitHub vs similar searches</h2>
+    <p>People looking for <strong>MITNC GitHub</strong>, <a href="/github-mitnc">GitHub MITNC</a>, <a href="/mit-nc">MIT NC</a>, or <a href="/mit-no-claude-github">MIT No Claude GitHub</a> usually want the same outcome: a root LICENSE file under MITNC-1.0. Start with the generator above, then use the topic pages if you need wording, SPDX, or apply steps.</p>
+  </section>
+
 <script>
 let raw='';
 async function gen(){const m=document.getElementById('msg');m.textContent='Fetching the official LICENSE text…';
@@ -80,7 +120,19 @@ function dl(){const b=new Blob([document.getElementById('out').value],{type:'tex
 </script>
 </main>
 <footer>
-  <div class="wrap">Unofficial helper tools for the MIT + NO CLAUDE License (MITNC-1.0). Source: <a href="https://github.com/the-shop/mitnc">github.com/the-shop/mitnc</a>. Not legal advice. MITNC-1.0 is source-available, not OSI Open Source.<p class="topics">Related: <a href="/">MITNC GitHub</a> · <a href="/github-mitnc">GitHub MITNC</a> · <a href="/mitnc-license">MITNC License</a> · <a href="/mit-no-claude-license">MIT No Claude License</a> · <a href="/mit-no-claude">MIT No Claude</a> · <a href="/mit-no-claude-github">MIT No Claude GitHub</a> · <a href="/no-claude">No Claude</a> · <a href="/mitnc-1-0">MITNC-1.0</a> · <a href="/mit-nc">MIT NC</a></p>
-</div></footer>
+<div class="wrap">
+<p>Unofficial helper tools for the MIT + NO CLAUDE License (MITNC-1.0). Official text: <a href="https://github.com/the-shop/mitnc">github.com/the-shop/mitnc</a>. Not legal advice. MITNC-1.0 is source-available, not OSI Open Source.</p>
+<div class="footer-cols">
+<div>
+<h3>Tools</h3>
+<p class="topics"><a href="/">LICENSE Generator</a> · <a href="/badge">Badge</a> · <a href="/robots-txt">robots.txt</a> · <a href="/spdx">SPDX &amp; Packages</a> · <a href="/faq">FAQ</a></p>
+</div>
+<div>
+<h3>Topics</h3>
+<p class="topics"><a href="/">MITNC GitHub</a> · <a href="/github-mitnc">GitHub MITNC</a> · <a href="/mitnc-license">MITNC License</a> · <a href="/mit-no-claude-license">MIT No Claude License</a> · <a href="/mit-no-claude">MIT No Claude</a> · <a href="/mit-no-claude-github">MIT No Claude GitHub</a> · <a href="/no-claude">No Claude</a> · <a href="/mitnc-1-0">MITNC-1.0</a> · <a href="/mit-nc">MIT NC</a></p>
+</div>
+</div>
+</div>
+</footer>
 </body>
 </html>
